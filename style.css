@@ -6,12 +6,18 @@
   --yellow: #ffee54;
   --orange: #f19b38;
   --pink: #ff3b86;
-  --dark: #0d0d1c;
-  --light: #f5f5f5;
+  --void: #0d0d1c;
+  --stars: #f5f5f5;
+  --supernova: #f5f5f5f2;
+  --proto: #c2f5fbd9;
+  --dwarf: #c0e5f9e6;
+  --supergiant: #bad8facc;
+  --neutron: #cfd1ffd9;
+  --nebula: #c7d2fee6;
   --max-width: 65ch;
   --default-padding: 1rem;
   --nav-height: 5rem;
-  --fade-height: 10rem;
+  --fade-height: 5rem;
   --border-radius: 0.4rem;
 }
 
@@ -86,8 +92,189 @@ body {
   margin: 0 auto;
   font-family: "PT Root", Arial, sans-serif;
   font-weight: 300;
-  background: var(--dark);
-  color: var(--light);
+  background: var(--void);
+  color: var(--stars);
+  position: relative;
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -160px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: -1;
+}
+body::before {
+  background-image:
+    radial-gradient(
+      circle at 17px 43px,
+      var(--supernova) 0.6px,
+      transparent 1.3px
+    ),
+    radial-gradient(
+      circle at 149px 89px,
+      var(--proto) 1.1px,
+      transparent 2.6px
+    ),
+    radial-gradient(
+      circle at 83px 211px,
+      var(--dwarf) 0.5px,
+      transparent 1.1px
+    ),
+    radial-gradient(
+      circle at 223px 167px,
+      var(--supergiant) 0.6px,
+      transparent 1.2px
+    ),
+    radial-gradient(
+      circle at 59px 113px,
+      var(--neutron) 0.7px,
+      transparent 1.4px
+    ),
+    radial-gradient(
+      circle at 271px 47px,
+      var(--supernova) 0.6px,
+      transparent 1.3px
+    ),
+    radial-gradient(
+      circle at 193px 293px,
+      var(--nebula) 0.5px,
+      transparent 1.1px
+    ),
+    radial-gradient(
+      circle at 311px 179px,
+      var(--neutron) 1.2px,
+      transparent 2.3px
+    ),
+    radial-gradient(
+      circle at 97px 353px,
+      var(--supernova) 0.6px,
+      transparent 1.2px
+    ),
+    radial-gradient(circle at 389px 71px, var(--proto) 0.5px, transparent 1.1px);
+  background-size:
+    251px 251px,
+    251px 251px,
+    251px 251px,
+    251px 251px,
+    337px 337px,
+    337px 337px,
+    337px 337px,
+    419px 419px,
+    419px 419px,
+    419px 419px;
+  -webkit-mask-image:
+    radial-gradient(circle at 30% 40%, #000000 15%, #00000059 65%),
+    radial-gradient(circle at 75% 70%, #000000 10%, #00000066 60%);
+  -webkit-mask-size:
+    521px 467px,
+    613px 557px;
+  mask-image:
+    radial-gradient(circle at 30% 40%, #000000 15%, #00000059 65%),
+    radial-gradient(circle at 75% 70%, #000000 10%, #00000066 60%);
+  mask-size:
+    521px 467px,
+    613px 557px;
+  animation:
+    star-drift 95s linear infinite,
+    star-twinkle 11s ease-in-out infinite alternate;
+}
+
+body::after {
+  background-image:
+    radial-gradient(
+      circle at 41px 131px,
+      var(--dwarf) 0.7px,
+      transparent 2.5px
+    ),
+    radial-gradient(
+      circle at 229px 61px,
+      var(--supernova) 1.1px,
+      transparent 2.3px
+    ),
+    radial-gradient(
+      circle at 137px 317px,
+      var(--nebula) 0.6px,
+      transparent 2.5px
+    ),
+    radial-gradient(
+      circle at 379px 241px,
+      var(--neutron) 0.7px,
+      transparent 2.6px
+    ),
+    radial-gradient(
+      circle at 113px 197px,
+      var(--supergiant) 0.5px,
+      transparent 2.1px
+    ),
+    radial-gradient(
+      circle at 263px 29px,
+      var(--proto) 0.6px,
+      transparent 2.2px
+    ),
+    radial-gradient(
+      circle at 487px 397px,
+      var(--nebula) 1.2px,
+      transparent 2.6px
+    ),
+    radial-gradient(
+      circle at 73px 431px,
+      var(--dwarf) 0.6px,
+      transparent 2.2px
+    ),
+    radial-gradient(
+      circle at 317px 149px,
+      var(--supernova) 0.5px,
+      transparent 2.1px
+    );
+  background-size:
+    293px 373px,
+    293px 373px,
+    293px 373px,
+    461px 313px,
+    461px 313px,
+    461px 313px,
+    547px 487px,
+    547px 487px,
+    547px 487px;
+  -webkit-mask-image:
+    radial-gradient(circle at 65% 25%, #000000 15%, #00000059 65%),
+    radial-gradient(circle at 20% 80%, #000000 10%, #00000066 60%);
+  -webkit-mask-size:
+    577px 499px,
+    641px 523px;
+  mask-image:
+    radial-gradient(circle at 65% 25%, #000000 15%, #00000059 65%),
+    radial-gradient(circle at 20% 80%, #000000 10%, #00000066 60%);
+  mask-size:
+    577px 499px,
+    641px 523px;
+  animation:
+    star-drift 140s linear infinite,
+    star-twinkle 17s ease-in-out -8.5s infinite alternate;
+}
+@keyframes star-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-80px, -80px, 0);
+  }
+}
+@keyframes star-twinkle {
+  0% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
 }
 
 header {
@@ -141,8 +328,8 @@ main {
   main {
     mask-image: linear-gradient(
       to bottom,
-      transparent calc(2 * (var(--nav-height) / 3)),
-      var(--dark) calc(var(--nav-height) + var(--fade-height))
+      transparent calc(var(--nav-height) / 3),
+      var(--void) calc(var(--nav-height) + var(--fade-height))
     );
     mask-size: 100% 100lvh;
     mask-repeat: no-repeat;
@@ -160,7 +347,7 @@ main {
   header {
     background: linear-gradient(
       to bottom,
-      var(--dark) calc(100% - 1rem),
+      var(--void) calc(100% - 1rem),
       transparent
     );
   }
@@ -217,7 +404,7 @@ li {
 }
 a {
   text-decoration: none;
-  color: var(--light);
+  color: var(--stars);
   padding: 0px 2px 1px;
   background-image: linear-gradient(var(--item-color), var(--item-color));
   background-repeat: repeat-x;
@@ -231,7 +418,7 @@ a {
     background-size: 100% 100%;
     background-position: 100% 100%;
     background-size: 100% 100%;
-    color: var(--dark);
+    color: var(--void);
     font-weight: 500;
   }
 }
@@ -313,7 +500,7 @@ a {
     display: inline-block;
     width: 1.75rem;
     height: 1.75rem;
-    background-color: var(--light);
+    background-color: var(--stars);
     mask-size: contain;
     mask-repeat: no-repeat;
     mask-position: center;
